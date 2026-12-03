@@ -17,42 +17,6 @@ An extended version of the recurring contribution report in core.
 
 You can force recurring options to be limited to specific day(s) of the month. Configureable via a form accessible in the CiviContribute Admin menu. Note that this functionality is primitive - it only works when the the schedule is managed by CiviCRM (e.g. with iATS Payments, or with the dummy offline processors provided by this extension), because all it does is push forward the next scheduled contribution to an allowed day when the schedule is first created. In the future, I hope that this feature can be implemented so that payment processors can override this behaviour appropriately.
 
-## Force recurring option on pages where it is available ##
-
-As an option, for (all) contribution pages that offer a recurring option - make it required and don't display it as an option. In other words, don't try to do recurring and non-recurring on the same contribution pages.
-
-If you want to modify that behaviour per contribution page (e.g. for a specific contribution page enable that functionality or disable it from a default on), you can do that on the extension-provided "Recurring" tab per contribution page.
-
-## Default the "recurring payment" checkbox to checked
-
-As an option, for (all) contribution pages that offer a recurring option - default the checkbox to checked, but allow contributors to uncheck the box.  If "default to recurring" and "force recurring" are both selected, "default to recurring" will have no effect.
-
-If you want to modify that behaviour per contribution page (e.g. for a specific contribution page enable that functionality or disable it from a default on), you can do that on the extension-provided "Recurring" tab per contribution page.
-
-## Provide a js-based recurring/non-recurring switcher ##
-
-A simple header block that enables/disables the recurring checkbox. Both a global configuration and a per-contribution-page override option. The contribution page needs to have recurring enabled, and you need to use a price set to match the hard-coded classes in the js here: https://github.com/adixon/ca.civicrm.contributionrecur/blob/master/js/donation.js
-
-The easiest way to do that is to create the price fields with these labels (which can then be changed to your specification later):
-<ul>
-  <li>One Time Gift - radio for one-time options</li>
-  <li>Other One-Time Amount - text field for "other"</li>
-  <li>Monthly Gift - radio of monthly options</li>
-  <li>Other Amount - text field for recurring 'other'</li>
-  </ul>
-
-## Edit/View more fields for a recurring contribution series (also known as a "Subscription").
-
-This is only wise for some payment processors (e.g. token based ones), so it's configurable and off by default. 
-
-Extra editable fields currently include: Next scheduled contribution, Start date, and Status.
-
-Also display a few more of the fields for reference (contact name, financial type, payment processor).
-
-When viewing a contribution, if you are using iATS as a payment processor, you can also see the credit card expiry date, and last four digits of the card.
-
-While we're in there, this also turns notifications of changes off by default.
-
 ## Provide offline recurring dummy processors for both credit card and ACH/EFT ##
 
 With offline recurring dummy processors, you can create recurring contributions that will create new contributions on schedule, but won't attempt to process any payment. This can be useful if you want to record monthly contributions that are processed in another system in CiviCRM. You can have a monthly recurring contribution with the dummy processor that creates monthly pending contributions that you then mark completed once you've verified them in the other system — reducing the amount of data entry needed.
@@ -106,3 +70,46 @@ verbose=(if set, put a lot of debugging info into the job log)
 </pre></code>
 
 You'll want to run this on a testing install and use the countLimit and verbose to take a look at what it's doing, before you set it up on a production install.
+
+[!WARNING]
+Deprecated Functions
+
+Alert! The code for the following functions is still included, but don't use this extension for any of these functions!
+
+These are now provided by a separate extension here: <a href="https://civicrm.org/extensions/recurring-contribution-ux">Recurring Contribution UX</a>
+
+## Force recurring option on pages where it is available ##
+
+As an option, for (all) contribution pages that offer a recurring option - make it required and don't display it as an option. In other words, don't try to do recurring and non-recurring on the same contribution pages.
+
+If you want to modify that behaviour per contribution page (e.g. for a specific contribution page enable that functionality or disable it from a default on), you can do that on the extension-provided "Recurring" tab per contribution page.
+
+## Default the "recurring payment" checkbox to checked
+
+As an option, for (all) contribution pages that offer a recurring option - default the checkbox to checked, but allow contributors to uncheck the box.  If "default to recurring" and "force recurring" are both selected, "default to recurring" will have no effect.
+
+If you want to modify that behaviour per contribution page (e.g. for a specific contribution page enable that functionality or disable it from a default on), you can do that on the extension-provided "Recurring" tab per contribution page.
+
+## Provide a js-based recurring/non-recurring switcher ##
+
+A simple header block that enables/disables the recurring checkbox. Both a global configuration and a per-contribution-page override option. The contribution page needs to have recurring enabled, and you need to use a price set to match the hard-coded classes in the js here: https://github.com/adixon/ca.civicrm.contributionrecur/blob/master/js/donation.js
+
+The easiest way to do that is to create the price fields with these labels (which can then be changed to your specification later):
+<ul>
+  <li>One Time Gift - radio for one-time options</li>
+  <li>Other One-Time Amount - text field for "other"</li>
+  <li>Monthly Gift - radio of monthly options</li>
+  <li>Other Amount - text field for recurring 'other'</li>
+  </ul>
+
+## Edit/View more fields for a recurring contribution series (also known as a "Subscription").
+
+This is only wise for some payment processors (e.g. token based ones), so it's configurable and off by default. 
+
+Extra editable fields currently include: Next scheduled contribution, Start date, and Status.
+
+Also display a few more of the fields for reference (contact name, financial type, payment processor).
+
+When viewing a contribution, if you are using iATS as a payment processor, you can also see the credit card expiry date, and last four digits of the card.
+
+While we're in there, this also turns notifications of changes off by default.
