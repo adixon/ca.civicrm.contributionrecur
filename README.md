@@ -71,12 +71,12 @@ verbose=(if set, put a lot of debugging info into the job log)
 
 You'll want to run this on a testing install and use the countLimit and verbose to take a look at what it's doing, before you set it up on a production install.
 
-[!WARNING]
-Deprecated Functions
+> [!WARNING]
+> Deprecated Functions
 
-Alert! The code for the following functions is still included, but don't use this extension for any of these functions!
+> Alert! The code for the following functions is still included, but don't use this extension for any of these functions!
 
-These are now provided by a separate extension here: <a href="https://civicrm.org/extensions/recurring-contribution-ux">Recurring Contribution UX</a>
+> These are now provided by a separate extension here: <a href="https://civicrm.org/extensions/recurring-contribution-ux">Recurring Contribution UX</a>
 
 ## Force recurring option on pages where it is available ##
 
