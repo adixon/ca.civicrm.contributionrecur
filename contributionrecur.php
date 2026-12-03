@@ -691,7 +691,7 @@ function contributionrecur_evaluate_tokens(\Civi\Token\Event\TokenValueEvent $e)
     $contributionRecur = \Civi\Api4\ContributionRecur::get(FALSE)
       ->addWhere('contact_id', '=', $contactId)
       ->addWhere('contribution_status_id:name', '=', 'In Progress')
-      ->addWhere('next_sched_contribution_date', '>', 'NOW()')
+      ->addWhere('next_sched_contribution_date', '>', 'now')
       ->addOrderBy('next_sched_contribution_date', 'ASC')
       ->setLimit(1)
       ->execute();
